@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REALM CLASH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101326;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:35px 12px;background:linear-gradient(135deg,#24265c,#101326)}
+h1{font-size:38px;letter-spacing:4px;color:#ffd45c;margin:12px 0}
+p{color:#c6c9dc}
+button{background:#e7ae35;color:#151525;border:0;border-radius:12px;padding:14px 22px;font-weight:bold;font-size:16px;margin:8px}
+section{padding:20px}
+.card{display:inline-block;background:#222744;border:1px solid #555d87;border-radius:15px;padding:16px;margin:7px;width:145px}
+.card h3{color:#ffd45c}
+.stat{font-size:13px;color:#c6c9dc}
+#battle,#collection{display:none}
+#message{min-height:40px;color:#ffd45c}
+</style>
+</head>
+<body>
+<header>
+<p>THE ORIGINAL SUPERHERO CARD BATTLE</p>
+<h1>REALM CLASH</h1>
+<p>Choose your heroes. Fight for your realm.</p>
+</header>
+
+<section id="home">
+<h2>WELCOME, CHAMPION</h2>
+<p>Enter the world of Project Nexus.</p>
+<button onclick="showCollection()">CHARACTER COLLECTION</button>
+<button onclick="startBattle()">START BATTLE</button>
+</section>
+
+<section id="collection">
+<h2>HERO COLLECTION</h2>
+<div id="cards"></div>
+<button onclick="home()">BACK</button>
+</section>
+
+<section id="battle">
+<h2>⚔️ BATTLE ARENA</h2>
+<p>Your Hero: <b id="heroName"></b></p>
+<p>Hero HP: <b id="heroHP"></b></p>
+<p>Enemy: <b id="enemyName"></b></p>
+<p>Enemy HP: <b id="enemyHP"></b></p>
+<button onclick="attack()">ATTACK</button>
+<button onclick="special()">SPECIAL POWER</button>
+<p id="message"></p>
+<button onclick="home()">MAIN MENU</button>
+</section>
+
+<script>
+const heroes=[
+["BLAZE",30,8],["TITAN",40,6],["STRIKE",28,9],
+["SOLARA",32,7],["RAMPAGE",38,8],["MAGNUS",35,7],
+["REX-9",30,8],["PIXEL",25,7],["IRONIX",38,6],
+["VOLTEX",30,9],["CYBER",28,7],["VOLT",29,9],
+["FROST",32,7],["ZEPHYR",27,8],["QUAKE",40,7],
+["AQUA",30,7],["FLARE",29,9],["PHANTOM",27,8],
+["NOVA",31,9],["ACE",30,8],["SHADOW-X",28,9],
+["MIRAGE",26,7],["APEX",40,10],["ORION",36,8],
+["GUARDIAN",42,7],["INFINITY",45,10]
+];
+
+let player,enemy;
+
+function hideAll(){
+document.getElementById("home").style.display="none";
+document.getElementById("collection").style.display="none";
+document.getElementById("battle").style.display="none";
+}
+
+function home(){
+hideAll();
+document.getElementById("home").style.display="block";
+}
+
+function showCollection(){
+hideAll();
+document.getElementById("collection").style.display="block";
+document.getElementById("cards").innerHTML=heroes.map(h=>
+`<div class="card"><h3>${h[0]}</h3><div class="stat">HP: ${h[1]}<br>Attack: ${h[2]}</div></div>`
+).join("");
+}
+
+function startBattle(){
+player={name:"BLAZE",hp:30,atk:8};
+enemy={name:"TITAN",hp:40,atk:6};
+hideAll();
+document.getElementById("battle").style.display="block";
+update();
+document.getElementById("message").textContent="Your battle begins!";
+}
+
+function update(){
+document.getElementById("heroName").textContent=player.name;
+document.getElementById("heroHP").textContent=player.hp;
+document.getElementById("enemyName").textContent=enemy.name;
+document.getElementById("enemyHP").textContent=enemy.hp;
+}
+
+function attack(){
+if(player.hp<=0||enemy.hp<=0)return;
+enemy.hp-=player.atk;
+if(enemy.hp>0)player.hp-=enemy.atk;
+update();
+result();
+}
+
+function special(){
+if(player.hp<=0||enemy.hp<=0)return;
+enemy.hp-=15;
+if(enemy.hp>0)player.hp-=enemy.atk;
+update();
+result();
+}
+
+function result(){
+let msg=enemy.hp<=0?"🏆 YOU WIN!":
+player.hp<=0?"YOU LOST! Try again.":
+"Your attack landed! Enemy responded.";
+document.getElementById("message").textContent=msg;
+}
+</script>
+</body>
+</html>
